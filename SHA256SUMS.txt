@@ -1,12 +1,12 @@
-# Checkered Flag (EVO v2.2) — Stock (1993) Edition Patch Release
+# Checkered Flag (EVO v2.3) — Stock (1993) Edition Patch Release
 # Release Date: 2026-12-12
 #
 # Expected Input ROM (user-supplied, NOT included):
 #   eaf8b877f6799012004cd42cd7efa00ca0c70991c7bcc0fbd8377103c65a035f  Checkered Flag (World).j64  (CRC32 FA7775AE, 2097152 bytes)
 # Expected Output ROM (produced by applying the patch):
-#   9b0e7abcc6ef09567d828b175bac12d00d9aa892283a1df0d88ab11b0d4ebad2  Checkered Flag (EVO v2.2).j64  (CRC32 7E87C90F, 4194304 bytes)
+#   bed53e2b228d57dccef696257f42875a71ab32cd0adc33ac4f0ae1c75dca4961  Checkered Flag (EVO v2.3).j64  (CRC32 13179EAB, 4194304 bytes)
 #
 # Release Files (SHA-256):
-cc47bb2d1b3eae459bee2609e53e527f05ec85f9c011f40f61f9eca5fff665c1  checkered_flag_evo_stock.bps
-cc6b0763778b4feb98eaa9159f885e7a41121e0db907a835bc7800fb1b704466  index.html
-ae467c99b581569b9d17f723ec55d525bfb10dacb58ff17847f1acba24f80098  README.txt
+bb1b5a7e698b58e535fc920fadc712697e58cd97c91dd156adf070897291ca42  checkered_flag_evo_stock.bps
+a51775034d9de2fc963c1841ac6bf1ec4eba4bf89326d9014ea42cbe23210176  index.html
+3060c4f4d90fc9819d51ada230c87afc577328b72eef947e77f5bda8b2e1e4b3  README.txt
