@@ -1,6 +1,6 @@
 ================================================================================
-  CHECKERED FLAG (EVO v2.0) — STOCK (1993) EDITION  [BPS1 PATCH RELEASE]
-  Release Date : 2026-12-06
+  CHECKERED FLAG (EVO v2.2) — STOCK (1993) EDITION  [BPS1 PATCH RELEASE]
+  Release Date : 2026-12-12
   Target System: Atari Jaguar (1993 Stock Hardware / MiSTer Stock 1993 / Emulators)
   Video Modes  : NTSC 60 Hz (320x228) & PAL 50 Hz (320x240 full-height 240p)
 ================================================================================
@@ -10,7 +10,7 @@
 --------------------------------------------------------------------------------
 1. OVERVIEW
 --------------------------------------------------------------------------------
-Checkered Flag (EVO v2.0) — Stock (1993) Edition is a ground-up 3D engine,
+Checkered Flag (EVO v2.2) — Stock (1993) Edition is a ground-up 3D engine,
 audio, visual, and playability overhaul of Atari / Rebellion's 1994 Atari Jaguar
 racing game Checkered Flag, built strictly within the original 1993 Stock
 Jaguar hardware envelope:
@@ -19,11 +19,12 @@ Jaguar hardware envelope:
   - Zero hardware accelerators, zero extra RAM, zero caches, 0% overclock
   - Standard retail 10-cycle ROM timing (MEMCON1 = $1865) + GameDrive Fast Boot
     quiesce for real flashcart compatibility
-  - Zero HWBugs.pdf silicon errata (100% Stock 1993 scoreboard & timing safe)
   - 4 MiB flat cartridge image signed with jagcrypt -u (Universal Header)
 
 No copyrighted game ROM is included in this package. You must supply your own
 legal dump of the original 1994 retail cartridge (Checkered Flag (World).j64).
+For an upgrade, apply this patch directly to the original dump. Keep your
+previous EVO file separate.
 
 --------------------------------------------------------------------------------
 2. HOW TO APPLY THE PATCH
@@ -35,19 +36,55 @@ Option A — 1-Click Offline Browser Patcher (Easiest, no software to install):
      the drop zone. Byte-swapped (.jag) and headered dumps are normalized
      automatically.
   3. Click "Patch & Download ROM" to generate and cryptographically verify
-     "Checkered Flag (EVO v2.0).j64" (4 MB).
+     "Checkered Flag (EVO v2.2).j64" (4 MB).
 
 Option B — Standalone BPS Patcher (Flips / RomPatcher.js / Soft-Patching):
-  1. Use "checkered_flag_evo_stock.bps" (1,139,633 bytes / 1112.9 KiB) with:
+  1. Use "checkered_flag_evo_stock.bps" (1,143,211 bytes / 1116.4 KiB) with:
      - Floating IPS (Flips) on Windows / macOS / Linux
      - RomPatcher.js (online or offline)
      - MiSTer / emulator BPS soft-patching (if supported)
   2. Input ROM : Checkered Flag (World).j64 (2,097,152 bytes, CRC32 FA7775AE)
-  3. Output ROM: Checkered Flag (EVO v2.0).j64 (4,194,304 bytes, CRC32 A812C520)
+  3. Output ROM: Checkered Flag (EVO v2.2).j64 (4,194,304 bytes, CRC32 7E87C90F)
 
 --------------------------------------------------------------------------------
-3. WHAT IS NEW IN CHECKERED FLAG (EVO v2.0) — STOCK (1993)
+3. WHAT IS NEW IN CHECKERED FLAG (EVO v2.2) — STOCK (1993)
 --------------------------------------------------------------------------------
+Arcade racing in v2.2
+  - All ten circuits have individual pace settings. Rivals carry more speed
+    through The Gorge and leave more room for a comeback on Green Valley.
+  - The five rivals differ in cornering, acceleration and consistency.
+    Pace changes gradually with the time gap. The target adjustment is
+    halved on the final lap. Normal mode keeps its previous behavior.
+  - The title screen now reads "EVO V2.2".
+
+Also included since the public v2.0 release
+  - Aerodynamic Slipstream (DRAFT) & Slingshot (Arcade Mode): tuck behind a
+    rival's rear wing at >=78 MPH to charge DRAFT (0->100% in ~0.85 s),
+    breaking past the 163 MPH clean-air ceiling up to ~184 MPH (+21 MPH tow)
+    with a ~2.1 s slingshot window when pulling out to overtake, subtle engine
+    pitch surge, and a pixel-aligned cyan "DRAFT [████]" HUD gauge + cyan
+    overdrive LEDs (0 extra OP objects; works in Cockpit V1 too).
+  - Crisp AUTO 5th-Gear Torque, Technical-Track Grip & Cornering Scrub (Arcade):
+    doubles 5th-gear pull (109->163 MPH in ~4.8 s, matched 1:1 to AI exit
+    acceleration), improves Arcade turn-in & wet/fog lateral grip (understeer
+    53,000 dry / 43,000 rain-fog vs 45,000/25,000), and rewards clean apexes
+    with fair FPS-invariant tire scrub above |steer|>14 (0 scrub <=14).
+  - Start sixth in Arcade Single Race and the first World Cup stage.
+    Rivals slow down in rain and fog. A missed braking point or a slow
+    exit can open a passing opportunity.
+  - Realistic Arcade F1 Wheel-to-Wheel Collisions (sh_arcade_car_contact):
+    replaces 1994 Rebellion's 3,000-unit circular force field, multi-frame
+    swap_dirs (+-11.25 deg/frame stacked wall launches), and side_hit -> head_on
+    tumble flips with an exact rectangular F1 hitbox (|fwd|<=2,250, |lat|<=1,800),
+    smooth continuous lateral separation, 12-VBL (200 ms) debounced +-1.4 deg
+    tactile sidepod bumps, corrected rear bump-draft speed scaling (zero
+    overspeed slingshot), and true-head-on-only (>101 deg, >68 MPH) flips.
+  - Strobe-Free Curbside Replay Camera (CURB, Mode 3): redesigned low kerbside
+    apex tripod with 0.90 s min hold (0.75x in slow-mo), closest-approach pass
+    detector, and zero strobe cuts.
+  - Normal Mode (Classic 1994): stays P1 start, 1994 skill/collision constants,
+    adj=13, with the FPS-invariant 16.16 AI integrator & 10 Hz check_position.
+
 V2 3D Engine & Stock (1993) Performance:
   - Redesigned TOM GPU / Blitter / 68000 V2 pipeline (CFGEO2 s16 phrase-aligned
     geometry, Z-clip before DIV, O(1) scanline fast-forward, inline Liner,
@@ -110,18 +147,19 @@ Clean-Room Audio & Full PAL 50 Hz + Real-Hardware Compatibility:
 --------------------------------------------------------------------------------
 5. COMPATIBILITY & VERIFICATION STATUS
 --------------------------------------------------------------------------------
-  - Hardware-verified on DE10-Nano Ultimate MiSTer FPGA running the Stock 1993
-    Jaguar core in both NTSC 60 Hz and PAL 50 Hz 240p (0 faults, 0 OP overruns,
-    0 audio underruns, owner on-screen & audio verified across menus, Hall of
-    Fame, Sunny tunnels, Rain, Cockpit V1, Replay TV, and EEPROM).
-  - Verified in JagLab (--stock --hardware-timing --strict: 0 HWBugs.pdf errata,
-    0 multi-cycle Erratum #2 WAW hits, 0 audio underruns, 0 px sky jitter) and
-    owner-verified on BigPEmu (clean cold boot, gameplay & audio).
+  - v2.0 baseline (fd01359a..., identical TOM GPU / JERRY DSP / OP / MEMCON1
+    pipeline) is hardware-verified on DE10-Nano Ultimate MiSTer FPGA running the
+    Stock 1993 Jaguar core in both NTSC 60 Hz and PAL 50 Hz 240p (0 faults,
+    0 OP overruns, 0 audio underruns, owner on-screen & audio verified) and on
+    BigPEmu.
+  - For v2.2 (9b0e7abc...), the Arcade balance review covered
+    all ten tracks in three-lap races. JagLab confirmed the Stock title
+    screen. The race code and track settings match the final playtest build.
+    The hardware measurements above refer to the earlier engine baseline.
   - Signed with jagcrypt -u as a 4 MiB flat cartridge with standard 10-cycle
     MEMCON1 ($1865) for real 1993 Jaguar flashcarts (GameDrive / Skunkboard).
-    NOTE: This exact v2.0 build (fd01359a...) has been verified
-    on DE10-Nano MiSTer FPGA (Stock 1993), JagLab, and BigPEmu; community test
-    reports on original physical 1993 consoles and flashcarts are very welcome!
+    Community test reports on physical MiSTer, original 1993 consoles,
+    flashcarts, and Batocera / BigPEmu / Virtual Jaguar are very welcome!
 
 --------------------------------------------------------------------------------
 6. CHECKSUMS & INTEGRITY
@@ -133,27 +171,27 @@ Clean-Room Audio & Full PAL 50 Hz + Real-Hardware Compatibility:
     SHA-256: eaf8b877f6799012004cd42cd7efa00ca0c70991c7bcc0fbd8377103c65a035f
 
   Expected Output ROM (generated by patch):
-    Checkered Flag (EVO v2.0).j64
+    Checkered Flag (EVO v2.2).j64
     Size   : 4,194,304 bytes (4 MiB)
-    CRC32  : A812C520
-    SHA-256: fd01359a4d61a51aee7a75f4ac2022781d19087a00dea52c5bb368f327a87e7b
+    CRC32  : 7E87C90F
+    SHA-256: 9b0e7abcc6ef09567d828b175bac12d00d9aa892283a1df0d88ab11b0d4ebad2
 
   Files in this package:
     checkered_flag_evo_stock.bps
-      Size   : 1,139,633 bytes (1112.9 KiB)
+      Size   : 1,143,211 bytes (1116.4 KiB)
       CRC32  : 2144DF1C
-      SHA-256: 5b997602fa3f714c1516a84024fb3b5d34fa915ac2f07747c5b11588c0fbc7ab
+      SHA-256: cc47bb2d1b3eae459bee2609e53e527f05ec85f9c011f40f61f9eca5fff665c1
     index.html
-      Size   : 1,560,940 bytes (1524.4 KiB)
-      SHA-256: 878bbdd66fd53c37a8d5e08b6bf10665455e148a7c1403f091ac580a9f7a56ae
+      Size   : 1,566,325 bytes (1529.6 KiB)
+      SHA-256: cc6b0763778b4feb98eaa9159f885e7a41121e0db907a835bc7800fb1b704466
 
 ================================================================================
-  [ESPANOL]  CHECKERED FLAG (EVO v2.0) — EDICION STOCK (1993)  [PARCHE BPS1]
+  [ESPANOL]  CHECKERED FLAG (EVO v2.2) — EDICION STOCK (1993)  [PARCHE BPS1]
 ================================================================================
 
 1. DESCRIPCION GENERAL
 --------------------------------------------------------------------------------
-Checkered Flag (EVO v2.0) — Edicion Stock (1993) es un rediseno integral del
+Checkered Flag (EVO v2.2) — Edicion Stock (1993) es un rediseno integral del
 motor 3D, audio, graficos y jugabilidad de Checkered Flag (Atari / Rebellion,
 1994), construido estrictamente dentro del hardware original de Atari Jaguar
 de 1993:
@@ -162,11 +200,12 @@ de 1993:
   - Sin aceleradores, sin RAM adicional, sin caches extra y 0% overclock
   - Timing ROM retail estandar de 10 ciclos (MEMCON1 = $1865) + quiesce de
     arranque rapido para compatibilidad con RetroHQ Jaguar GameDrive
-  - 0 erratas de silicio HWBugs.pdf (100% seguro en silicio Stock 1993)
   - Cartucho plano de 4 MiB firmado con jagcrypt -u (Universal Header)
 
 Este paquete NO incluye ninguna ROM comercial con derechos de autor. Necesitas
 tu propio volcado legal del cartucho original Checkered Flag (World).j64 (2 MB).
+Para actualizar, aplica este parche directamente a la ROM original de 1994.
+Conserva tu versión anterior de EVO por separado.
 
 2. COMO APLICAR EL PARCHE
 --------------------------------------------------------------------------------
@@ -177,15 +216,48 @@ Opcion A — Parcheador Web 1-Clic Offline (Recomendado, sin instalar programas)
      Acepta tambien volcados byte-swapped (.jag) o con cabecera (se normalizan
      automaticamente).
   3. Haz clic en "Parchear y Descargar ROM" para generar y verificar por CRC32
-     y SHA-256 el archivo "Checkered Flag (EVO v2.0).j64" (4 MB).
+     y SHA-256 el archivo "Checkered Flag (EVO v2.2).j64" (4 MB).
 
 Opcion B — Parcheador BPS externo (Flips / RomPatcher.js / Soft-Patch):
-  1. Aplica "checkered_flag_evo_stock.bps" (1112.9 KiB) con Floating IPS (Flips) o
+  1. Aplica "checkered_flag_evo_stock.bps" (1116.4 KiB) con Floating IPS (Flips) o
      RomPatcher.js sobre tu Checkered Flag (World).j64 (CRC32 FA7775AE).
-  2. Verifica que la ROM resultante sea de 4.194.304 bytes con CRC32 A812C520.
+  2. Verifica que la ROM resultante sea de 4.194.304 bytes con CRC32 7E87C90F.
 
-3. NOVEDADES PRINCIPALES EN EVO v2.0 STOCK (1993)
+3. NOVEDADES PRINCIPALES EN EVO v2.2 STOCK (1993)
 --------------------------------------------------------------------------------
+  - Carreras Arcade en v2.2
+      * Cada una de las diez pistas tiene su propio ajuste de dificultad.
+        Los rivales toman las curvas de The Gorge más rápido y dejan algo
+        más de margen para remontar en Green Valley.
+      * Los cinco pilotos tienen estilos distintos al acelerar, tomar curvas
+        y mantener el ritmo. El ajuste de ritmo es gradual y depende de la
+        diferencia de tiempo. En la última vuelta se reduce a la mitad.
+        El modo Normal conserva su comportamiento anterior.
+      * La portada ahora muestra "EVO V2.2".
+  - Otras mejoras desde la versión pública v2.0
+      * Rebufo aerodinamico (DRAFT) y Slingshot (Arcade Mode): pegate al aleron
+        del coche delantero a >=78 MPH para cargar DRAFT (0->100% en ~0,85 s),
+        rompiendo el techo de 163 MPH en aire limpio hasta ~184 MPH (+21 MPH)
+        con ventana slingshot de ~2,1 s al abrirte para adelantar, empuje de
+        tono de motor y barra HUD cian "DRAFT [████]" + LEDs cian overdrive
+        (0 objetos OP extra; funciona tambien en Cockpit V1).
+      * 5.a marcha automatica agil, agarre en lluvia y Corner Scrub (Arcade):
+        duplica el empuje de 5.a marcha (109->163 MPH en ~4,8 s, igualado 1:1
+        a la IA), mejora el agarre lateral en seco y lluvia/niebla (53.000 seco
+        / 43.000 mojado vs 45.000/25.000) y premia vertices limpios (0 scrub en
+        |steer|<=14).
+      * En Arcade sales sexto en carrera individual y en la primera etapa
+        de la Copa del Mundo. Los rivales frenan más en lluvia y niebla.
+        Sus errores al frenar o salir de una curva te permiten adelantar.
+      * Colisiones rueda a rueda F1 realistas (Arcade Mode): reemplaza el campo
+        circular de 3.000 u, el giro violento de swap_dirs hacia los muros y
+        los vuelcos por roces laterales por hitbox rectangular F1 exacta,
+        separacion lateral suave, toque tactil +-1,4 deg (cooldown 200 ms),
+        toque trasero corregido y vuelcos solo en choques frontales (>101 deg).
+      * Camara CURB de repeticion sin strobe (Modo 3): tripode a ras de piano
+        con retencion minima de 0,90 s (0,75x en camara lenta) sin cortes.
+      * Normal Mode (1994 clasico): mantiene salida P1, constantes 1994 y
+        adj=13 con el integrador 16.16 e IA a 10 Hz.
   - Motor 3D V2 redisenado y rendimiento real medido en MiSTer FPGA DE10-Nano
     (core Stock 1993, telemetria pasiva HWD1, 0 fallos / 0 OP overruns):
       * Soleado (The Hole, Chase)       : 23,63 FPS (OPmax 774/1.689)
@@ -215,14 +287,18 @@ Opcion B — Parcheador BPS externo (Flips / RomPatcher.js / Soft-Patch):
 
 4. ESTADO DE VERIFICACION
 --------------------------------------------------------------------------------
-  - Verificado en hardware real DE10-Nano MiSTer FPGA en modo Stock 1993 tanto
-    en NTSC 60 Hz como en PAL 50 Hz 240p (0 fallos, 0 overruns OP, 0 cortes de
-    audio), en JagLab (--stock --hardware-timing --strict: 0 erratas HWBugs) y
-    por el autor en BigPEmu (arranque en frio y gameplay limpios).
+  - La base v2.0 (fd01359a..., mismo pipeline TOM GPU / JERRY DSP / OP /
+    MEMCON1) esta verificada en hardware real DE10-Nano MiSTer FPGA en modo
+    Stock 1993 (NTSC 60 Hz y PAL 50 Hz 240p: 0 fallos, 0 overruns OP, 0 cortes
+    de audio) y por el autor en BigPEmu.
+  - En v2.2 (9b0e7abc...) se revisó la dificultad de las diez pistas
+    de Arcade en carreras de tres vueltas. Se comprobó la portada Stock en
+    JagLab. El código de carrera y los ajustes de las pistas coinciden con
+    la última versión de prueba. Las mediciones de hardware corresponden
+    a la versión anterior del motor.
   - Firmado con jagcrypt -u con timing retail 10 ciclos ($1865) para Jaguar
-    GameDrive y Skunkboard. Nota: esta compilacion exacta v2.0 (fd01359a...)
-    esta verificada en MiSTer DE10-Nano, JagLab y BigPEmu; se agradecen reportes
-    en consolas fisicas Atari Jaguar de 1993 y cartuchos flash.
+    GameDrive y Skunkboard. Se agradecen reportes en MiSTer fisico, consolas
+    Atari Jaguar de 1993, cartuchos flash y emuladores.
 
 ================================================================================
 LEGAL NOTICE / AVISO LEGAL:
