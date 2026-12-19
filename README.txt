@@ -1,4 +1,4 @@
-Checkered Flag (EVO v2.4) · Stock (1993) · 2026-12-16
+Checkered Flag (EVO v2.4.1) · Stock (1993) · 2026-12-19
 BPS1 · Offline patch / Parche sin conexión
 
 ENGLISH
@@ -21,6 +21,14 @@ The World Cup keeps its ten original tracks. The game does not save
 a best-lap record for Big Forest in the ten-track table.
 FINISH now shows your position at the line, even in a close race.
 
+Changes in v2.4.1
+- Big Forest now features 3D trees with visible trunks and a shorter draw distance.
+- Big Forest now uses the same six camera views as the original tracks.
+- Sunny skies over Big Forest have smoother shading and finer cloud detail.
+- The hillside on the right hides the distant finish straight on the climb.
+- At high speed, D-pad steering builds more gradually on every track.
+- The tires keep their original width and have new tread and shading.
+
 ESPAÑOL
 
 Usa tu propia copia del cartucho original de Checkered Flag (World) de 1994.
@@ -41,13 +49,21 @@ La World Cup conserva las diez pistas originales. El juego no guarda
 el récord de vuelta de Big Forest en la tabla de las diez pistas.
 FINISH ahora muestra tu puesto al cruzar la meta, incluso en llegadas ajustadas.
 
+Cambios de v2.4.1
+- Los nuevos árboles 3D de Big Forest tienen troncos visibles y aparecen a menor distancia.
+- Big Forest vuelve a usar las seis vistas de las pistas originales.
+- Con sol, el cielo de Big Forest tiene tonos más suaves y nubes más detalladas.
+- En la subida, la ladera derecha oculta la recta de meta que queda detrás.
+- A alta velocidad, la dirección con la cruceta es más progresiva en todas las pistas.
+- Los neumáticos conservan su ancho original y tienen un nuevo dibujo y sombreado.
+
 Input / Entrada    Checkered Flag (World).j64
 CRC32              FA7775AE
 SHA-256            eaf8b877f6799012004cd42cd7efa00ca0c70991c7bcc0fbd8377103c65a035f
 
-Output / Salida    Checkered Flag (EVO v2.4).j64
-CRC32              F89B663E
-SHA-256            02272c4e5278f5f8ad824f30741c4c5cfa7d240b9fd5467132aaa38ed2b77b38
+Output / Salida    Checkered Flag (EVO v2.4.1).j64
+CRC32              B8046E65
+SHA-256            086cd841d18678ea825204596732f75434f2c5e4c5ce573bc342d22b95f84e0a
 
 Package checksums / Sumas de verificación del paquete    SHA256SUMS.txt
 
